@@ -47,6 +47,39 @@
                         });
                     }
                 });
+
+                // Optional: Add keyboard navigation support
+                accordionButtons.on('keydown', function(e) {
+                    var currentButton = $(this);
+                    var allButtons = accordion.find('.accordion-button');
+                    var currentIndex = allButtons.index(currentButton);
+                    
+                    // Arrow Down key
+                    if (e.keyCode === 40) {
+                        e.preventDefault();
+                        var nextIndex = (currentIndex + 1) % allButtons.length;
+                        allButtons.eq(nextIndex).focus();
+                    }
+                    
+                    // Arrow Up key
+                    if (e.keyCode === 38) {
+                        e.preventDefault();
+                        var prevIndex = currentIndex === 0 ? allButtons.length - 1 : currentIndex - 1;
+                        allButtons.eq(prevIndex).focus();
+                    }
+                    
+                    // Home key - go to first item
+                    if (e.keyCode === 36) {
+                        e.preventDefault();
+                        allButtons.eq(0).focus();
+                    }
+                    
+                    // End key - go to last item
+                    if (e.keyCode === 35) {
+                        e.preventDefault();
+                        allButtons.eq(allButtons.length - 1).focus();
+                    }
+                });
             });
             
             // Add smooth scroll behavior when accordion opens
@@ -63,38 +96,6 @@
                 }, 100);
             });
             
-            // Optional: Add keyboard navigation support
-            accordionButtons.on('keydown', function(e) {
-                var currentButton = $(this);
-                var allButtons = accordion.find('.accordion-button');
-                var currentIndex = allButtons.index(currentButton);
-                
-                // Arrow Down key
-                if (e.keyCode === 40) {
-                    e.preventDefault();
-                    var nextIndex = (currentIndex + 1) % allButtons.length;
-                    allButtons.eq(nextIndex).focus();
-                }
-                
-                // Arrow Up key
-                if (e.keyCode === 38) {
-                    e.preventDefault();
-                    var prevIndex = currentIndex === 0 ? allButtons.length - 1 : currentIndex - 1;
-                    allButtons.eq(prevIndex).focus();
-                }
-                
-                // Home key - go to first item
-                if (e.keyCode === 36) {
-                    e.preventDefault();
-                    allButtons.eq(0).focus();
-                }
-                
-                // End key - go to last item
-                if (e.keyCode === 35) {
-                    e.preventDefault();
-                    allButtons.eq(allButtons.length - 1).focus();
-                }
-            });
         }
         
         // Add a subtle fade-in animation for accordion items
