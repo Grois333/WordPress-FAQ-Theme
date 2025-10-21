@@ -1,0 +1,91 @@
+{
+    "key": "group_68f759dbdf296",
+    "title": "שאלות נפוצות (FAQ)",
+    "fields": [
+        {
+            "key": "field_68f759dd34db9",
+            "label": "שאלות ותשובות",
+            "name": "faq_items",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "הוסף כאן את שאלות ותשובות השאלות הנפוצות שלך. כל שורה מייצגת פריט שאלות נפוצות אחד.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add Row",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_68f75a8c34dba",
+                    "label": "שאלה",
+                    "name": "question",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "הזן את שאלת השאלות הנפוצות.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "מהי שאלתך?",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_68f759dd34db9"
+                },
+                {
+                    "key": "field_68f75aec34dbb",
+                    "label": "תשובה",
+                    "name": "answer",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "הזן את התשובה לשאלה זו.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "parent_repeater": "field_68f759dd34db9"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates\/template-faq.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1761041399
+}
